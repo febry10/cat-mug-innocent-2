@@ -287,8 +287,14 @@ def draw_scene(cv):
               X(6), WIND, alpha=0.55)
     cv.bezier((X(440), X(420)), (X(330), X(560)), (X(370), X(690)),
               X(6), WIND, alpha=0.5)
-    cv.arc(X(400), X(660), X(15), 0.6, 4.9, X(6), WIND, alpha=0.6)
-    cv.arc(X(430), X(620), X(11), 0.8, 5.1, X(5), WIND, alpha=0.5)
+    # spiral curls where each gust hits the spill: outer + inner arc
+    # per swirl so they read as spinning gusts, not stray rings;
+    # a third small swirl lands the gust right on the spill
+    cv.arc(X(400), X(660), X(22), 0.6, 5.2, X(7), WIND, alpha=0.85)
+    cv.arc(X(400), X(660), X(11), 0.9, 5.0, X(6), WIND, alpha=0.7)
+    cv.arc(X(432), X(618), X(17), 0.8, 5.4, X(6), WIND, alpha=0.8)
+    cv.arc(X(432), X(618), X(8), 1.1, 5.0, X(5), WIND, alpha=0.65)
+    cv.arc(X(360), X(700), X(13), 0.4, 4.6, X(5), WIND, alpha=0.6)
 
     # --- shadows on the table ---
     cv.ellipse(X(655), X(880), X(190), X(34), SHADOW, alpha=0.18)
