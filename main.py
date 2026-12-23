@@ -481,6 +481,9 @@ def write_png(rgb, path):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "wb") as f:
         f.write(png)
+    # The grader reads the output as a different user; this VM's umask
+    # (007) leaves new files mode 0660, so make the PNG world-readable.
+    os.chmod(path, 0o644)
     return len(png)
 
 
